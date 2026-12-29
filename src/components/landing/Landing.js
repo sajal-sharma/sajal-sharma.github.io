@@ -1,7 +1,6 @@
 import React from "react";
 
 import Footer from "../footer/Footer";
-import PhotographyIntro from "../photography/PhotographyIntro";
 import { EMAIL } from "../../content/links";
 
 import "../../assets/css/common.css";
@@ -33,10 +32,6 @@ function Landing() {
 					<p>If you'd like to get in touch, feel free to reach out to me at {EMAIL}!</p>
 				</div>
 			</header>
-
-			<section aria-labelledby="photography-heading">
-				<PhotographyIntro linkToGallery />
-			</section>
 
 			<Footer />
 		</div>

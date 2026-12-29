@@ -37,7 +37,7 @@
 	}
 }
 
-/* On the home page the heading is a square, Scarlet Red button that links to the gallery.
+/* On the home page the heading is a square, Coral Red button that links to the gallery.
    Paper text and arrow; on hover the arrow turns ink and slides right. */
 .photography-link {
 	display: inline-flex;
@@ -47,7 +47,7 @@
 	font-size: 20px;
 	line-height: 28px;
 	border-radius: 0;
-	background: var(--scarlet-red);
+	background: var(--coral-red);
 	color: var(--paper);
 	text-decoration: none;
 }
@@ -68,7 +68,7 @@
 }
 
 /* On the gallery: an arrow-only square button beside the heading that leads home. It mirrors the
-   home page button: Scarlet Red fill, paper arrow that turns ink and slides left on hover. */
+   home page button: Coral Red fill, paper arrow that turns ink and slides left on hover. */
 .photography-title {
 	display: flex;
 	align-items: center;
@@ -83,7 +83,7 @@
 	width: 44px;
 	height: 44px;
 	border-radius: 0;
-	background: var(--scarlet-red);
+	background: var(--coral-red);
 	color: var(--paper);
 }
 
