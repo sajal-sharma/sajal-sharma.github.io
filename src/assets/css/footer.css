@@ -15,7 +15,7 @@
 .footer-link {
 	display: inline-flex;
 	padding: var(--space-md);
-	color: var(--scarlet-red);
+	color: var(--coral-red);
 }
 
 .footer-link:hover,

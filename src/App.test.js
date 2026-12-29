@@ -38,7 +38,8 @@ test("orders the footer icons and shows the 2027 copyright", () => {
 	const labels = Array.from(footer.querySelectorAll("a")).map((link) =>
 		link.getAttribute("aria-label")
 	);
-	expect(labels).toEqual(["Instagram", "Beli", "Letterboxd", "Goodreads", "LinkedIn", "Email"]);
+	// Instagram, Beli, Letterboxd and Goodreads are hidden for now.
+	expect(labels).toEqual(["LinkedIn", "Email"]);
 	expect(screen.getByText("© 2027 Sajal Sharma")).toBeInTheDocument();
 });
 
@@ -47,10 +48,11 @@ test("links the footer icons to each profile", () => {
 
 	const expected = {
 		LinkedIn: "https://www.linkedin.com/in/sajal-sharma/",
-		Instagram: "https://www.instagram.com/sajal.jpg/",
-		Beli: "https://beliapp.co/app/ssajjall",
-		Letterboxd: "https://letterboxd.com/ssajjall/",
-		Goodreads: "https://www.goodreads.com/ssajjall",
+		// Hidden for now:
+		// Instagram: "https://www.instagram.com/sajal.jpg/",
+		// Beli: "https://beliapp.co/app/ssajjall",
+		// Letterboxd: "https://letterboxd.com/ssajjall/",
+		// Goodreads: "https://www.goodreads.com/ssajjall",
 	};
 	Object.entries(expected).forEach(([name, href]) => {
 		expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
@@ -60,19 +62,28 @@ test("links the footer icons to each profile", () => {
 const INTRO =
 	"Over the years, I've developed an interest in photography. Here are some of my favorite photos I've taken!";
 
-test("introduces photography on the home page and links to the gallery", () => {
+// The photography page and its home page link are hidden for now.
+test("leaves the photography intro and link off the home page", () => {
 	window.location.hash = "";
 	render(<App />);
 
-	expect(screen.getByText(INTRO)).toBeInTheDocument();
-	expect(screen.queryAllByRole("button", { name: /^Open photo of / })).toHaveLength(0);
-	expect(screen.getByRole("link", { name: "Photography" })).toHaveAttribute("href", "#/photography");
+	expect(screen.queryByText(INTRO)).not.toBeInTheDocument();
+	expect(screen.queryByRole("link", { name: "Photography" })).not.toBeInTheDocument();
 });
 
-test("shows every photo from the old gallery on the photography page and opens one", () => {
-	window.location.hash = "";
+test("does not serve the photography page while it is hidden", () => {
+	window.location.hash = "#/photography";
 	render(<App />);
-	fireEvent.click(screen.getByRole("link", { name: "Photography" }));
+
+	expect(screen.queryByRole("heading", { level: 2, name: "Photography" })).not.toBeInTheDocument();
+	expect(screen.queryAllByRole("button", { name: /^Open photo of / })).toHaveLength(0);
+	window.location.hash = "";
+});
+
+// Skipped while the photography page is hidden; switch back to test() when its route returns.
+test.skip("shows every photo from the old gallery on the photography page and opens one", () => {
+	window.location.hash = "#/photography";
+	render(<App />);
 
 	expect(screen.getByRole("heading", { level: 2, name: "Photography" })).toBeInTheDocument();
 	expect(screen.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "#/");

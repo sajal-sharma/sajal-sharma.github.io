@@ -1,4 +1,4 @@
-/* The hero fills the first screen; the photography section and footer follow. */
+/* The hero and footer together fill one screen; the hero takes whatever height the footer leaves. */
 .frame {
 	display: flex;
 	flex-direction: column;
@@ -9,8 +9,6 @@
 /* Hero: Sky Blue fading to Cloud White, name left, the owner's prose right. */
 .hero {
 	flex: 1;
-	min-height: 100vh;
-	min-height: 100svh;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: var(--space-xl);
